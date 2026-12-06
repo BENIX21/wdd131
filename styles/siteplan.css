@@ -1,12 +1,291 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg-page: #ffffff;
+  --ink-dark: #040c19;
+  --accent-cyan: #00a0c8;
+  --surface-card: #f4f7fa;
+  --border-subtle: #cbd5e1;
+  --font-main: "Roboto", sans-serif;
 }
 
-:root{
-    --primary-color: #4CAF50;
-    --secondary-color: #f44336;
-    --background-color: #f5f5f5;
-    --text-color: #333;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-dark);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header y menú hamburguesa en móvil */
+header {
+  background-color: var(--ink-dark);
+  color: var(--bg-page);
+  border-bottom: 3px solid var(--accent-cyan);
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+header.menu-open {
+  border-bottom-color: var(--bg-page);
+}
+
+.brand-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-bar img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bg-page);
+}
+
+#menu {
+  display: block;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--bg-page);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  justify-self: end;
+}
+
+#menu:hover,
+#menu:focus-visible {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+nav {
+  grid-column: 1 / -1;
+}
+
+.navigation {
+  display: none;
+  flex-direction: column;
+  list-style: none;
+  width: 100%;
+  padding-top: 0.25rem;
+}
+
+.navigation.show {
+  display: flex;
+}
+
+.navigation a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: var(--bg-page);
+  text-decoration: none;
+  font-weight: 700;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  color: var(--accent-cyan);
+}
+
+/* Contenido principal */
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  flex: 1;
+  display: grid;
+  gap: 2rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--accent-cyan);
+  display: inline-block;
+}
+
+/* Filtros y botones */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.filter-btn,
+.submit-btn {
+  background-color: var(--ink-dark);
+  color: var(--bg-page);
+  border: 2px solid var(--ink-dark);
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover,
+.filter-btn:focus-visible,
+.submit-btn:hover,
+.submit-btn:focus-visible {
+  background-color: var(--accent-cyan);
+  color: var(--ink-dark);
+  border-color: var(--ink-dark);
+}
+
+/* Tarjetas de catálogo e información */
+.catalog-grid,
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.model-card,
+.info-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.model-card img,
+.info-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+/* Formulario centrado y lista guardada */
+.print-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 540px;
+  margin: 1rem auto 0;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--ink-dark);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bg-page);
+  color: var(--ink-dark);
+}
+
+.requests-list {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.feedback {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.info-list {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--ink-dark);
+  color: var(--bg-page);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+footer a {
+  color: var(--bg-page);
+}
+
+footer a:hover,
+footer a:focus-visible {
+  color: var(--accent-cyan);
+}
+
+.order-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.cta-btn {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0.5rem;
+  background-color: var(--ink-dark);
+  color: var(--bg-page);
+  border: 2px solid var(--ink-dark);
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background-color: var(--accent-cyan);
+  color: var(--ink-dark);
+  border-color: var(--ink-dark);
 }

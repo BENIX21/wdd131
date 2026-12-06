@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>3Demente | 3D Printing &amp; Custom Models</title>
     <meta name="description"
-        content="">
+        content="3Demente is a 3D printing project showcasing models, materials, and an interactive order request form.">
     <meta name="author" content="Benjamin Daniel Heredia Urbinatti">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,15 +14,60 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles/siteplan.css">
     <link rel="stylesheet" href="./styles/siteplan-large.css">
-    
+
     <script src="./scripts/siteplan.js" defer></script>
 </head>
+
 <body>
     <header>
+        <div class="brand-bar">
+            <img src="./images/logo.webp" alt="3Demente 3D brain and geometric D logo" width="56" height="56">
+            <span class="brand-name">3Demente</span>
+        </div>
 
+        <button id="menu" type="button" aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="primary-navigation">
+            ☰
+        </button>
+
+        <nav aria-label="Primary Navigation">
+            <ul class="navigation" id="primary-navigation">
+                <li><a href="./siteplan.html">Home</a></li>
+                <li><a href="./catalog.html">Catalog</a></li>
+                <li><a href="./order.html">Place an Order</a></li>
+                <li><a href="./about.html">About Us</a></li>
+            </ul>
+        </nav>
     </header>
-    <main>
 
+    <main class="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">3D Printing &amp; Custom Maker Prints</h1>
+            <p>Explore ready-to-print models, filter by category, and submit a print request saved locally in your
+                browser.</p>
+            <div class="filter-controls" role="group" aria-label="Filter models by category">
+                <button type="button" data-category="all" class="filter-btn active">All</button>
+                <button type="button" data-category="Decor" class="filter-btn">Decor</button>
+                <button type="button" data-category="Organizer" class="filter-btn">Organizer</button>
+                <button type="button" data-category="Prototype" class="filter-btn">Prototype</button>
+            </div>
+        </section>
+
+        <section id="featured" aria-labelledby="catalog-title">
+            <h2 id="catalog-title">Featured 3D Models</h2>
+            <div id="catalog-list" class="catalog-grid"></div>
+        </section>
+
+        <section id="order-cta" class="order-cta" aria-labelledby="order-cta-title">
+            <h2 id="order-cta-title">Ready to Print?</h2>
+            <p>Pick a model from our catalog, choose your filament material, and estimate your order in real time.</p>
+            <a href="./order.html" class="cta-btn">Order</a>
+        </section>
+
+        <section id="saved-requests" aria-labelledby="saved-title">
+            <h2 id="saved-title">Saved Local Requests</h2>
+            <ul id="requests-list" class="requests-list"></ul>
+        </section>
     </main>
 
     <footer>
@@ -29,3 +75,5 @@
         <p><span id="lastModified"></span></p>
     </footer>
 </body>
+
+</html>

@@ -1,0 +1,39 @@
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  #menu {
+    display: none;
+  }
+
+  nav {
+    grid-column: auto;
+  }
+
+  .navigation {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 0;
+    width: auto;
+  }
+
+  .navigation a {
+    padding: 0.4rem 0.25rem;
+    border-top: none;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .catalog-grid,
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

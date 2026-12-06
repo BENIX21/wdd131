@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place an Order | 3Demente</title>
+  <meta name="description" content="Submit a 3D print request and review saved local orders on 3Demente.">
+  <meta name="author" content="Benjamin Daniel Heredia Urbinatti">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/siteplan.css">
+  <link rel="stylesheet" href="./styles/siteplan-large.css">
+
+  <script src="./scripts/siteplan.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand-bar">
+      <img src="./images/logo.webp" alt="3Demente 3D brain and geometric D logo" width="56" height="56">
+      <span class="brand-name">3Demente</span>
+    </div>
+
+    <button id="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      ☰
+    </button>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="navigation" id="primary-navigation">
+        <li><a href="./siteplan.html">Home</a></li>
+        <li><a href="./catalog.html">Catalog</a></li>
+        <li><a href="./order.html">Place an Order</a></li>
+        <li><a href="./about.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="order-page-title">
+      <h1 id="order-page-title">Submit a Print Request</h1>
+      <form id="print-form" class="print-form">
+        <div class="form-group">
+          <label for="customer-name">Your Name</label>
+          <input type="text" id="customer-name" name="customerName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="model-select">Select Model</label>
+          <select id="model-select" name="modelSelect" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="material-select">Filament Material</label>
+          <select id="material-select" name="materialSelect" required>
+            <option value="PLA">PLA</option>
+            <option value="PETG">PETG</option>
+            <option value="ABS">ABS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity-input">Quantity</label>
+          <input type="number" id="quantity-input" name="quantityInput" min="1" max="20" value="1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="order-notes">Notes (optional)</label>
+          <textarea id="order-notes" name="orderNotes" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Save Request</button>
+      </form>
+      <p id="form-feedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="saved-orders-title">
+      <h2 id="saved-orders-title">Saved Requests</h2>
+      <ul id="requests-list" class="requests-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="currentyear"></span> ☀️ Benjamin Heredia ☀️ Cordoba, Argentina 🧉</p>
+    <p><span id="lastModified"></span></p>
+    <p><a href="./references.html">References</a></p>
+  </footer>
+</body>
+</html>

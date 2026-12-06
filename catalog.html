@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog | 3Demente</title>
+  <meta name="description" content="Browse ready-to-print 3D models by category and material at 3Demente.">
+  <meta name="author" content="Benjamin Daniel Heredia Urbinatti">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/siteplan.css">
+  <link rel="stylesheet" href="./styles/siteplan-large.css">
+
+  <script src="./scripts/siteplan.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand-bar">
+      <img src="./images/logo.webp" alt="3Demente 3D brain and geometric D logo" width="56" height="56">
+      <span class="brand-name">3Demente</span>
+    </div>
+
+    <button id="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      ☰
+    </button>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="navigation" id="primary-navigation">
+        <li><a href="./siteplan.html">Home</a></li>
+        <li><a href="./catalog.html">Catalog</a></li>
+        <li><a href="./order.html">Place an Order</a></li>
+        <li><a href="./about.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="catalog-page-title">
+      <h1 id="catalog-page-title">3D Print Catalog</h1>
+      <p>Filter models by category to preview options before placing an order.</p>
+      <div class="filter-controls" role="group" aria-label="Filter models by category">
+        <button type="button" data-category="all" class="filter-btn active">All</button>
+        <button type="button" data-category="Decor" class="filter-btn">Decor</button>
+        <button type="button" data-category="Organizer" class="filter-btn">Organizer</button>
+        <button type="button" data-category="Prototype" class="filter-btn">Prototype</button>
+      </div>
+      <div id="catalog-list" class="catalog-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="currentyear"></span> ☀️ Benjamin Heredia ☀️ Cordoba, Argentina 🧉</p>
+    <p><span id="lastModified"></span></p>
+    <p><a href="./references.html">References</a></p>
+  </footer>
+</body>
+</html>
